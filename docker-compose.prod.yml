@@ -1,0 +1,41 @@
+version: "3"
+
+services:
+  backend:
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 512M
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/method/ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    ports:
+      - "80:8080"
+      - "443:8443"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          cpus: '0.25'
+          memory: 256M
+
+  db:
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1024M
+    # Backup Strategy Placeholder:
+    # A sidecar container will be added in the deployment phase (Phase 16)
+    # to run mysqldump on a cron schedule and upload archives to S3/Azure Blob.
+
+  # Healthchecks for redis and db are defined in base docker-compose.yml

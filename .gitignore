@@ -1,0 +1,4 @@
+.env
+sites-vol/
+logs-vol/
+db-data/
