@@ -1,14 +1,37 @@
 version: "3"
 
 services:
-  frontend:
-    ports:
-      - "8080:8080"
-  
   mailpit:
     image: axllent/mailpit
     ports:
       - "8025:8025"
       - "1025:1025"
-    environment:
-      - MP_MAX_MESSAGES=5000
+    restart: unless-stopped
+
+  backend:
+    volumes:
+      - ./evmp:/home/frappe/frappe-bench/apps/evmp
+  queue-short:
+    volumes:
+      - ./evmp:/home/frappe/frappe-bench/apps/evmp
+  queue-default:
+    volumes:
+      - ./evmp:/home/frappe/frappe-bench/apps/evmp
+  queue-long:
+    volumes:
+      - ./evmp:/home/frappe/frappe-bench/apps/evmp
+  scheduler:
+    volumes:
+      - ./evmp:/home/frappe/frappe-bench/apps/evmp
+  configurator:
+    volumes:
+      - ./evmp:/home/frappe/frappe-bench/apps/evmp
+  create-site:
+    volumes:
+      - ./evmp:/home/frappe/frappe-bench/apps/evmp
+  mail-config:
+    volumes:
+      - ./evmp:/home/frappe/frappe-bench/apps/evmp
+  migrate:
+    volumes:
+      - ./evmp:/home/frappe/frappe-bench/apps/evmp

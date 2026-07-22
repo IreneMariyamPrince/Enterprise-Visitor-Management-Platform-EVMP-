@@ -1,7 +1,11 @@
 version: "3"
 
 x-image: &image
-  image: frappe/erpnext:${FRAPPE_VERSION:-version-15}
+  build:
+    context: .
+    args:
+      FRAPPE_VERSION: ${FRAPPE_VERSION:-version-15}
+  image: evmp-custom:latest
 
 services:
   backend:
@@ -64,6 +68,7 @@ services:
       - >
         if [ ! -d "sites/${SITE_NAME}" ]; then
           bench new-site ${SITE_NAME} --no-mariadb-socket --admin-password admin --db-root-password admin --install-app frappe;
+          bench --site ${SITE_NAME} install-app evmp;
         else
           echo "Site already exists";
         fi
