@@ -1,0 +1,99 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:LOG-.YYYY.-.MM.-.#####",
+ "creation": "2026-07-22 19:21:34.402627",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "visit_request",
+  "visitor",
+  "host",
+  "check_in_time",
+  "check_out_time",
+  "access_card",
+  "status",
+  "badge_printed",
+  "check_in_method"
+ ],
+ "fields": [
+  {
+   "fieldname": "visit_request",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Visit Request",
+   "options": "EVMP Visit Request",
+   "reqd": 1
+  },
+  {
+   "fieldname": "visitor",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Visitor",
+   "options": "EVMP Visitor",
+   "reqd": 1
+  },
+  {
+   "fieldname": "host",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Host",
+   "options": "EVMP Host Profile",
+   "reqd": 1
+  },
+  {
+   "fieldname": "check_in_time",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Check In Time",
+   "reqd": 1
+  },
+  {
+   "fieldname": "check_out_time",
+   "fieldtype": "Datetime",
+   "label": "Check Out Time"
+  },
+  {
+   "fieldname": "access_card",
+   "fieldtype": "Link",
+   "label": "Access Card",
+   "options": "EVMP Access Card"
+  },
+  {
+   "default": "CheckedIn",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "CheckedIn\nCheckedOut\nOverstayed"
+  },
+  {
+   "default": "0",
+   "fieldname": "badge_printed",
+   "fieldtype": "Check",
+   "label": "Badge Printed"
+  },
+  {
+   "fieldname": "check_in_method",
+   "fieldtype": "Select",
+   "label": "Check In Method",
+   "options": "Self-Service\nReception-Assisted"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-07-22 19:21:34.402627",
+ "modified_by": "Administrator",
+ "module": "Visitor Management",
+ "name": "EVMP Visit Log",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

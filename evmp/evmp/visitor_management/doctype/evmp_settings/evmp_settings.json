@@ -1,0 +1,55 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-07-22 19:21:34.787824",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "min_visit_duration_mins",
+  "max_visit_duration_days",
+  "check_in_grace_period_before_mins",
+  "check_in_grace_period_after_mins"
+ ],
+ "fields": [
+  {
+   "default": "15",
+   "fieldname": "min_visit_duration_mins",
+   "fieldtype": "Int",
+   "label": "Min Visit Duration (Mins)"
+  },
+  {
+   "default": "14",
+   "fieldname": "max_visit_duration_days",
+   "fieldtype": "Int",
+   "label": "Max Visit Duration (Days)"
+  },
+  {
+   "default": "30",
+   "fieldname": "check_in_grace_period_before_mins",
+   "fieldtype": "Int",
+   "label": "Check-in Grace Period Before (Mins)"
+  },
+  {
+   "default": "120",
+   "fieldname": "check_in_grace_period_after_mins",
+   "fieldtype": "Int",
+   "label": "Check-in Grace Period After (Mins)"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-07-22 19:21:34.787824",
+ "modified_by": "Administrator",
+ "module": "Visitor Management",
+ "name": "EVMP Settings",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
